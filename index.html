@@ -10,8 +10,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="nasa-ui.css?v=5">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="nasa-ui.css?v=6">
+<link rel="stylesheet" href="style.css?v=6">
+<script src="nasa-ui.js?v=6"></script>
 </head>
 <body>
 
@@ -25,12 +26,26 @@
       </span>
     </button>
     <div class="ui-topbar-actions">
-      <button id="installBtn" class="ui-btn ui-btn-sm ui-hide-mobile" type="button" hidden><i data-icon="download"></i><span data-i18n="install">Cài đặt app</span></button>
-      <button id="oilBtn" class="ui-btn ui-btn-sm ui-hide-mobile" type="button"><i data-icon="droplets"></i><span data-i18n="navOil">Dầu nạp</span></button>
-      <button id="hbBtn" class="ui-btn ui-btn-sm ui-hide-mobile" type="button"><i data-icon="book-open"></i><span data-i18n="navHandbook">Sổ tay</span></button>
-      <button id="cartBtn" class="ui-btn ui-btn-sm ui-hide-mobile" type="button"><i data-icon="clipboard-list"></i><span data-i18n="navReport">Báo cáo</span><span id="cartBadge" class="ui-count">0</span></button>
       <button id="langBtn" class="ui-btn ui-btn-sm ui-btn-ghost" type="button" aria-label="Switch language"><i data-icon="languages"></i><span id="langLabel" class="ui-mono">EN</span></button>
+      <button id="menuBtn" class="ui-btn ui-btn-sm ui-btn-ghost ui-btn-icon" type="button" popovertarget="uiMenu" aria-label="Menu"><i data-icon="ellipsis-vertical"></i></button>
     </div>
+  </div>
+  <nav class="ui-tabs" aria-label="Tab">
+    <div class="ui-tabs-inner">
+      <button aria-current="page" type="button" class="ui-tab" data-ui-mirror="navHome"><i data-icon="search"></i><span data-ui-mirror-label></span></button>
+      <button id="oilBtn" class="ui-tab" data-ui-mirror="navOil" type="button"><i data-icon="droplets"></i><span data-i18n="navOil">Dầu nạp</span></button>
+      <button id="hbBtn" class="ui-tab" data-ui-mirror="navHb" type="button"><i data-icon="book-open"></i><span data-i18n="navHandbook">Sổ tay</span></button>
+      <button id="cartBtn" class="ui-tab" data-ui-mirror="navQuote" type="button"><i data-icon="clipboard-list"></i><span data-i18n="navReport">Báo cáo</span><span id="cartBadge" class="ui-count">0</span></button>
+    </div>
+  </nav>
+  <div id="uiMenu" class="ui-menu" popover>
+    <div class="ui-menu-label" data-ui-t="menuTheme">Giao diện</div>
+    <button type="button" class="ui-menu-item" data-theme-set="auto"><i data-icon="monitor"></i><span data-ui-t="themeAuto">Theo máy</span><i data-icon="check" class="ui-menu-check"></i></button>
+    <button type="button" class="ui-menu-item" data-theme-set="light"><i data-icon="sun"></i><span data-ui-t="themeLight">Sáng</span><i data-icon="check" class="ui-menu-check"></i></button>
+    <button type="button" class="ui-menu-item" data-theme-set="dark"><i data-icon="moon"></i><span data-ui-t="themeDark">Tối</span><i data-icon="check" class="ui-menu-check"></i></button>
+    <div class="ui-menu-sep"></div>
+    <button id="installBtn" class="ui-menu-item" type="button" hidden><i data-icon="download"></i><span data-i18n="install">Cài đặt app</span></button>
+    <a class="ui-menu-item" href="/cong-cu/"><i data-icon="external-link"></i><span data-ui-t="menuTools">Các công cụ khác</span></a>
   </div>
 </header>
 

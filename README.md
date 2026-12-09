@@ -115,6 +115,10 @@ backend; không gửi dữ liệu đi đâu.
 
 ## Lịch sử phiên bản
 
+### 2026-12-09.1 — giao diện chung nasa-ui v2
+
+Màu chủ đạo xanh chung cho mọi công cụ (màu nhóm máy nén chỉ còn ở ô icon), font Be Vietnam Pro tự host, chữ không nhỏ hơn 13px, thanh tab trên PC, menu ⋯ (Giao diện theo máy/sáng/tối, Cài đặt app, Các công cụ khác). Lựa chọn sáng/tối lưu ở khóa chung `nasa-ui:theme`.
+
 ### 2026-11-27 — `MYCOMselect-v4`, build 2026-11-27.3
 
 Thêm tab **Sổ tay** (handbook.js + handbook-data.js): 18 thẻ kiến thức vận hành – bảo dưỡng máy
