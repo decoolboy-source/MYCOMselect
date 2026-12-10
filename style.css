@@ -201,6 +201,10 @@
 .hb-table td.hb-td-first { min-width: 9.5em; }
 @media (max-width: 600px) {
   .hb-sum { padding: 12px 14px; }
+  /* Nhãn nhóm xuống dòng dưới tiêu đề, không bóp tiêu đề còn 2–3 chữ mỗi dòng */
+  .hb-sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; }
+  .hb-sum > .ui-chip { grid-column: 2; grid-row: 2; justify-self: start; }
+  .hb-sum > .hb-chev { grid-column: 3; grid-row: 1; }
   .hb-body { padding: 12px 12px 14px; }
   .hb-table th, .hb-table td { padding: 8px 9px; font-size: var(--ui-fs-xs); }
   .hb-maint .hb-table td.hb-td-first { min-width: 8em; }

@@ -1423,9 +1423,9 @@ function exportPrint(){
   if (CART.length === 0) return;
   const t = UI[LANG];
   const p = DOC_PAGE;
-  const win = window.open("", "_blank");
-  if (!win) { alert(t.printPopupBlocked); return; }
-  win.document.write(`<!DOCTYPE html><html lang="${LANG}"><head><meta charset="UTF-8">
+  // Báo cáo hiện trong lớp phủ ngay trong app (nasa-ui.js), không mở tab mới:
+  // trên trình duyệt điện thoại tab mới không có đường quay lại app.
+  NasaUI.showReport(`<!DOCTYPE html><html lang="${LANG}"><head><meta charset="UTF-8">
     <title>${reportFileName("pdf").replace(/\.pdf$/, "")}</title>
     <style>
       @page {
@@ -1455,7 +1455,6 @@ function exportPrint(){
     <div class="doc-body">${buildDocumentBodyHTML()}</div>
     <script>window.onload = () => window.print();<\/script>
   </body></html>`);
-  win.document.close();
 }
 
 // ---- Word export (.doc HTML kèm namespace mso, không cần thư viện ngoài) ----
