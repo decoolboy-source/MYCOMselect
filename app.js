@@ -1,7 +1,7 @@
 /* [MYCOMselect] localStorage dùng chung origin với các PWA khác: mọi khóa của app này có tiền tố "MYCOMselect:". */
 
 // ===================== Build info =====================
-const BUILD_VERSION = "2026-12-09.1";
+const BUILD_VERSION = "1.0.0";
 
 // ===================== i18n: UI strings =====================
 const UI = {
@@ -916,7 +916,7 @@ document.getElementById("langBtn").addEventListener("click", () => {
 
 uiIconsMount();
 applyStaticText();
-document.getElementById("buildVersion").textContent = BUILD_VERSION;
+document.getElementById("buildVersion").textContent = "Ver " + BUILD_VERSION;
 loadData();
 
 // ===================== Cart / Report system =====================

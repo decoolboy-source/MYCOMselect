@@ -115,6 +115,12 @@ backend; không gửi dữ liệu đi đâu.
 
 ## Lịch sử phiên bản
 
+### 1.0.0 — phát hành chính thức lần đầu (10/12/2026)
+
+Đánh số lại phiên bản. Các bản trước ghi theo ngày (`YYYY-MM-DD.n`); từ bản này dùng `1.x.y`:
+sửa lỗi tăng số cuối (1.0.1), thêm tính năng tăng số giữa (1.1.0). Số `CACHE_NAME` trong `sw.js`
+vẫn tăng riêng mỗi lần cập nhật.
+
 ### 2026-12-09.1 — giao diện chung nasa-ui v2
 
 Màu chủ đạo xanh chung cho mọi công cụ (màu nhóm máy nén chỉ còn ở ô icon), font Be Vietnam Pro tự host, chữ không nhỏ hơn 13px, thanh tab trên PC, menu ⋯ (Giao diện theo máy/sáng/tối, Cài đặt app, Các công cụ khác). Lựa chọn sáng/tối lưu ở khóa chung `nasa-ui:theme`.
