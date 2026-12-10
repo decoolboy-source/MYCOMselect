@@ -1,7 +1,7 @@
 /* handbook.js — Engine tab "Sổ tay" (dùng chung được giữa các app chọn thiết bị).
-   Cần có trước: icons.js (uiIcon), handbook-data.js (HB_GROUPS, HB_CARDS, HB_MAINT; tuỳ chọn HB_THR, HB_COC, HB_CHARGE).
+   Cần có trước: icons.js (uiIcon), handbook-data.js (HB_GROUPS, HB_CARDS, HB_MAINT; tùy chọn HB_THR, HB_COC, HB_CHARGE).
    App gọi:  HB.init({ prefix: "MYCOMselect:" })  một lần,  HB.render(lang)  mỗi khi mở tab / đổi ngôn ngữ.
-   Tuỳ chọn: HB.init({ prefix, carts: [{ key: "BITZERselect:cart", label: "BITZER" }, …] }) để máy tính nhiệt thải
+   Tùy chọn: HB.init({ prefix, carts: [{ key: "BITZERselect:cart", label: "BITZER" }, …] }) để máy tính nhiệt thải
    đọc giỏ của nhiều app cùng origin (mặc định chỉ đọc prefix + "cart").  HB.open(id) mở và cuộn tới một thẻ.
    Trang cần các phần tử: #hbSearch, #hbFilters, #hbCards, #hbCount. */
 const HB = (() => {
@@ -139,7 +139,7 @@ const HB = (() => {
   // ---------- Máy tính nhiệt thải ra dàn ngưng (bảng hệ số HB_THR) ----------
   const num = (v) => { const x = parseFloat(String(v).replace(",", ".")); return isFinite(x) ? x : 0; };
   const fmt2 = (n) => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  // Gộp giỏ của các nguồn; mỗi dòng mang _uid (khoá nguồn + id) và _src (tên nguồn để hiển thị).
+  // Gộp giỏ của các nguồn; mỗi dòng mang _uid (khóa nguồn + id) và _src (tên nguồn để hiển thị).
   function cartItems(){
     const srcs = carts || [{ key: prefix + "cart", label: "" }];
     const out = [];

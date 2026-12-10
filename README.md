@@ -49,9 +49,9 @@ các PWA khác.
 Quy ước chung origin:
 
 - Service worker đăng ký tương đối: `register('./sw.js', { scope: './' })`.
-- Cache tên `MYCOMselect-v<số>`; khi kích hoạt chỉ xoá cache có tiền tố này.
-- Khoá localStorage có tiền tố `MYCOMselect:` (`lang`, `cart`, `projectInfo`,
-  `commercialTerms`). Không dùng chung khoá với MCselect.
+- Cache tên `MYCOMselect-v<số>`; khi kích hoạt chỉ xóa cache có tiền tố này.
+- Khóa localStorage có tiền tố `MYCOMselect:` (`lang`, `cart`, `projectInfo`,
+  `commercialTerms`). Không dùng chung khóa với MCselect.
 - File xuất dữ liệu: `MYCOMselect_YYYYMMDD.json` (`app: "MYCOMselect"`,
   `schemaVersion: 1`). File xuất từ MCselect **không** nhập được vào đây (khác `app`).
 
@@ -61,10 +61,10 @@ cuối trang phải khớp bản mới.
 
 ## Luồng sử dụng
 
-1. Loại gas lạnh
+1. Môi chất lạnh
 2. Nhiệt độ ngưng tụ
 3. Nhiệt độ bay hơi
-4. Tra theo **Model** hoặc theo **Công suất lạnh (kW)** — theo công suất sẽ
+4. Tra theo **Model** hoặc theo **Năng suất lạnh (kW)** — theo công suất sẽ
    hiện 10 model gần nhất, bấm để xem chi tiết
 5. Kết quả có ô **Dầu nạp** (lít/bộ, Không Eco / Có Eco) lấy từ bảng dầu theo series.
 6. Nhập số lượng → "Thêm vào báo cáo" → trang Báo cáo: thông tin dự án, điều
@@ -86,7 +86,7 @@ kiến thức thu gọn được, tìm không dấu, lọc theo Trục vít / Pi
 
 Nguồn: tài liệu tiếng Việt của Mayekawa Việt Nam (bảo dưỡng trục vít / piston, cập nhật 2020),
 form ghi thông số vận hành, checklist chạy thử. App chỉ tóm tắt số liệu, không kèm file gốc.
-Khoá localStorage: `MYCOMselect:hbMaint` (loại máy, giờ chạy), `MYCOMselect:hbChecks` (checklist).
+Khóa localStorage: `MYCOMselect:hbMaint` (loại máy, giờ chạy), `MYCOMselect:hbChecks` (checklist).
 
 ## Cập nhật dữ liệu
 
@@ -138,5 +138,5 @@ dầu nạp trong kết quả chọn máy. Bỏ chức năng nạp CSV của b�
 ### 2026-11-26 — bản đầu `MYCOMselect-v1`
 
 Tách từ MCselect build 2026-11-20.1: chỉ dữ liệu MYCOM, ẩn bước chọn hãng (tự
-chọn MYCOM), đánh số lại các bước 1–5, khoá lưu trữ/cache/xuất dữ liệu riêng
+chọn MYCOM), đánh số lại các bước 1–5, khóa lưu trữ/cache/xuất dữ liệu riêng
 tiền tố `MYCOMselect`.

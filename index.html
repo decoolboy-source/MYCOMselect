@@ -67,8 +67,8 @@
 
           <label class="ui-field" for="brandSelect" hidden><span class="ui-label"><span class="step">1</span><span data-i18n="stepBrand">Hãng sản xuất</span></span>
             <select id="brandSelect" class="ui-select"><option value="" data-i18n="chooseBrand">— Chọn hãng —</option></select></label>
-          <label class="ui-field" for="refrigSelect"><span class="ui-label"><span class="step">1</span><span data-i18n="stepRefrig">Loại gas lạnh</span></span>
-            <select id="refrigSelect" class="ui-select" disabled><option value="" data-i18n="chooseRefrig">— Chọn gas —</option></select></label>
+          <label class="ui-field" for="refrigSelect"><span class="ui-label"><span class="step">1</span><span data-i18n="stepRefrig">Môi chất lạnh</span></span>
+            <select id="refrigSelect" class="ui-select" disabled><option value="" data-i18n="chooseRefrig">— Chọn môi chất lạnh —</option></select></label>
           <label class="ui-field" for="condSelect"><span class="ui-label"><span class="step">2</span><span data-i18n="stepCond">Nhiệt độ ngưng tụ</span></span>
             <select id="condSelect" class="ui-select" disabled><option value="" data-i18n="chooseCond">— Chọn nhiệt độ —</option></select></label>
           <label class="ui-field" for="evapSelect"><span class="ui-label"><span class="step">3</span><span data-i18n="stepEvap">Nhiệt độ bay hơi</span></span>
@@ -78,7 +78,7 @@
             <span class="ui-label"><span class="step">4</span><span data-i18n="stepMode">Tra cứu theo</span></span>
             <div class="mode-toggle" role="group">
               <button type="button" class="mode-btn active" id="modeModelBtn"><i data-icon="box"></i><span data-i18n="modeByModel">Model máy nén</span></button>
-              <button type="button" class="mode-btn" id="modeCapBtn"><i data-icon="gauge"></i><span data-i18n="modeByCapacity">Công suất lạnh</span></button>
+              <button type="button" class="mode-btn" id="modeCapBtn"><i data-icon="gauge"></i><span data-i18n="modeByCapacity">Năng suất lạnh</span></button>
             </div>
           </div>
 
@@ -86,7 +86,7 @@
             <select id="modelSelect" class="ui-select" disabled><option value="" data-i18n="chooseModel2">— Chọn model —</option></select></label>
 
           <div class="ui-field" id="capacityPickField" hidden>
-            <label class="ui-label" for="capacityInput"><span class="step">5</span><span data-i18n="stepCapacityInput">Nhập công suất lạnh cần tìm (kW)</span></label>
+            <label class="ui-label" for="capacityInput"><span class="step">5</span><span data-i18n="stepCapacityInput">Nhập năng suất lạnh cần tìm (kW)</span></label>
             <div class="capacity-input-row">
               <input type="number" id="capacityInput" class="ui-input" inputmode="decimal" placeholder="150" disabled>
               <button type="button" id="capacitySearchBtn" class="ui-btn ui-btn-primary" disabled><i data-icon="search"></i><span data-i18n="findBtn">Tìm</span></button>
@@ -98,7 +98,7 @@
       <section class="ui-stack">
         <div id="emptyState" class="ui-panel ui-empty">
           <div class="ui-empty-icon"><i data-icon="cog"></i></div>
-          <p data-i18n="emptyMain">Chọn gas → nhiệt độ ngưng tụ → nhiệt độ bay hơi, rồi tra theo model hoặc theo công suất lạnh.</p>
+          <p data-i18n="emptyMain">Chọn môi chất lạnh → nhiệt độ ngưng tụ → nhiệt độ bay hơi, rồi tra theo model hoặc theo năng suất lạnh.</p>
         </div>
 
         <div id="errorState" class="ui-panel ui-empty" hidden>
@@ -123,7 +123,7 @@
             <div id="rWarn" class="ui-alert ui-alert-warn" hidden></div>
             <div class="readout-grid">
               <div class="readout-cell readout-cell-hero">
-                <span class="readout-label"><i data-icon="snowflake"></i><span data-i18n="capacity">Công suất lạnh</span></span>
+                <span class="readout-label"><i data-icon="snowflake"></i><span data-i18n="capacity">Năng suất lạnh</span></span>
                 <span class="readout-value"><span id="rCapKW">—</span><small>kW</small></span>
                 <span class="readout-value readout-value-sub"><span id="rCapTR">—</span><small>TR</small></span>
               </div>
@@ -277,7 +277,7 @@
             <button type="button" id="dataExportBtn" class="ui-btn" style="flex:1"><i data-icon="download"></i><span data-i18n="dataExport">Xuất dữ liệu</span></button>
             <button type="button" id="dataImportBtn" class="ui-btn" style="flex:1"><i data-icon="upload"></i><span data-i18n="dataImport">Nhập dữ liệu</span></button>
           </div>
-          <button type="button" id="clearCartBtn" class="ui-btn ui-btn-danger ui-btn-block" style="margin-top:10px"><i data-icon="trash-2"></i><span data-i18n="clearAll">Xoá tất cả</span></button>
+          <button type="button" id="clearCartBtn" class="ui-btn ui-btn-danger ui-btn-block" style="margin-top:10px"><i data-icon="trash-2"></i><span data-i18n="clearAll">Xóa tất cả</span></button>
         </div>
       </aside>
     </div>

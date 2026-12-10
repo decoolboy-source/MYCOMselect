@@ -4,7 +4,7 @@
    Quy ước:
    - Chữ song ngữ viết dạng mảng [vi, en]; chuỗi thường (số, mã model) giữ nguyên ở cả hai ngôn ngữ.
    - Mỗi thẻ: { id, group, icon, title, src, blocks }.
-       group: khoá trong HB_GROUPS. src: tên tài liệu nguồn (chỉ ghi tên, không kèm file).
+       group: khóa trong HB_GROUPS. src: tên tài liệu nguồn (chỉ ghi tên, không kèm file).
    - Khối (blocks):
        { type: "p", text }                      đoạn văn
        { type: "list", items: [...] }           danh sách gạch đầu dòng
@@ -507,7 +507,7 @@ const HB_CARDS = [
         ["Biên dạng rotor 4-6 hoặc 5-6; giảm tải vô cấp bằng slide valve và biến tần; Vi cố định, thay đổi được hoặc tự điều khiển.",
          "4-6 or 5-6 rotor profiles; stepless slide valve and inverter control; fixed, variable or automatic Vi."],
         ["Dòng máy phát triển liên tục hơn 30 năm; ít ồn, ít rung; dùng được với NH3, Freon…", "Series developed for over 30 years; low noise and vibration; NH3, freons…"],
-        ["Tuỳ chọn: giải nhiệt dầu bằng thermosyphon, nước hoặc cấp dịch; motor ABB, Toshiba, Siemens, WEG hoặc khách tự cấp; có/không economizer; chạy booster, tầm cao hoặc cả hai.",
+        ["Tùy chọn: giải nhiệt dầu bằng thermosyphon, nước hoặc cấp dịch; motor ABB, Toshiba, Siemens, WEG hoặc khách tự cấp; có/không economizer; chạy booster, tầm cao hoặc cả hai.",
          "Options: thermosyphon, water or liquid-injection oil cooling; ABB, Toshiba, Siemens, WEG or customer motor; with/without economizer; booster, high stage or both."],
         ["Dịch vụ: kỹ sư tại Hà Nội, Cần Thơ, TP.HCM; đại tu 2–3 ngày; đo rung V-DOC, cân chỉnh laser; phụ tùng tiêu chuẩn có sẵn trong nước.",
          "Service: engineers in Hanoi, Can Tho, HCMC; 2–3 day overhauls; V-DOC vibration and laser alignment; standard parts stocked locally."],
