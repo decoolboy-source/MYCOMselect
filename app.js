@@ -1,7 +1,7 @@
 /* [MYCOMselect] localStorage dùng chung origin với các PWA khác: mọi khóa của app này có tiền tố "MYCOMselect:". */
 
 // ===================== Build info =====================
-const BUILD_VERSION = "1.0.0";
+const BUILD_VERSION = "1.1.0";
 
 // ===================== i18n: UI strings =====================
 const UI = {
@@ -1128,7 +1128,7 @@ if (!OIL_DB[OIL.idx]) OIL.idx = 0;
 function saveOil(){ localStorage.setItem(OIL_KEY, JSON.stringify(OIL)); }
 
 function oilValue(o, eco){ return eco ? o.withEco : o.noEco; }
-function oilModelLabel(o){ return o.sel ? `${o.model} (${o.sel})` : o.model; }
+function oilModelLabel(o){ return o.sel ? `${o.model} (${oilSelList(o).join(", ")})` : o.model; }
 function oilRound(v){ return Math.round(v * 10) / 10; }
 
 // Ô "Dầu nạp" trong kết quả chọn máy: ghép series đang xem với bảng dầu.
@@ -1190,7 +1190,7 @@ function renderOilView(){
   document.getElementById("oilTable").innerHTML = `<thead><tr><th>${T.oilModel}</th><th>${T.oilSelCode}</th><th>${T.oilGroup}</th>
       <th class="ui-num">${T.oilNoEco}</th><th class="ui-num">${T.oilWithEco}</th></tr></thead>
     <tbody>${OIL_DB.map((x, i) => `<tr class="ui-row-link${i === OIL.idx ? " ui-row-hit" : ""}" data-oil-idx="${i}">
-      <td class="ui-mono">${x.model}</td><td class="ui-mono">${x.sel || "—"}</td><td>${x.group}</td>
+      <td class="ui-mono">${x.model}</td><td class="ui-mono">${x.sel ? oilSelList(x).join(", ") : "—"}</td><td>${x.group}</td>
       <td class="ui-num">${fmtNum(x.noEco)}</td><td class="ui-num">${fmtNum(x.withEco)}</td></tr>`).join("")}</tbody>`;
   document.querySelectorAll("#oilTable tr[data-oil-idx]").forEach(tr => tr.addEventListener("click", () => {
     OIL.idx = parseInt(tr.dataset.oilIdx, 10); saveOil(); renderOilView();

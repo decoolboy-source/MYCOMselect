@@ -8,8 +8,11 @@ Tách từ [MCselect](https://decoolboy-source.github.io/MCselect/) (tra cứu �
 cùng giao diện và tính năng, chỉ giữ dữ liệu MYCOM, bỏ bước chọn hãng.
 
 - Địa chỉ: https://decoolboy-source.github.io/MYCOMselect/
-- Dữ liệu: 10 series (2016LSC, 2520LSC, N160VLD, N200VLD, N200VMD, N200VSD,
-  N250VLD, N250VLLD, N250VMD, N250VSD), 280 điểm vận hành, môi chất NH3 (R717).
+- Dữ liệu: 20 series, 508 điểm vận hành, môi chất NH3 (R717):
+  - 2 cấp: 1610SLC, 1612LSC, 2016LSC, 2520LSC
+  - 1 cấp SCV: N160VSD, N160VMD, N160VLD, N200VSD, N200VMD, N200VLD, N250VSD, N250VMD,
+    N250VLD, N250VLLD
+  - 1 cấp J2 (chỉ tầng cao, −8…+2 °C): N170J2S, N170J2M, N170J2L, N220J2S, N220J2M, N220J2L
 
 ## Cấu trúc thư mục
 
@@ -92,7 +95,24 @@ Khóa localStorage: `MYCOMselect:hbMaint` (loại máy, giờ chạy), `MYCOMsel
 
 Bảng dầu nạp nằm trong `oil.js` (nguồn: `Compressor_Lubricant.csv`). Cột `sel` ghép mã đặt
 hàng MCN… với mã series trong `data.json` — hai mã là cùng một máy (vd. `MCN 200S-L/51` ↔
-`N200VSD`, `MCN2016LSC-L/51` ↔ `2016LSC`). Model chưa có dữ liệu chọn máy để `sel: null`.
+`N200VSD`, `MCN2016LSC-L/51` ↔ `2016LSC`). Một mã dầu ứng với nhiều series thì `sel` là mảng
+(vd. `MCN170J-L/51` ↔ `["N170J2S","N170J2M","N170J2L"]`). Model chưa có dữ liệu chọn máy để `sel: null`.
+
+Dữ liệu chọn máy tra bằng phần mềm MYCOMW 29_Ver.4.1 (nút Output to Excel), theo quy ước:
+
+| Loại máy | Cổng | Tc (°C) | Te (°C) | Eco |
+|---|---|---|---|---|
+| SCV 1 cấp | H | 35 | −35…−31 | có |
+| SCV 1 cấp | M | 35 | −30…−25 | có |
+| SCV 1 cấp | L | 35 | −8…+2 | không |
+| SCV booster | MB | 2 | −47…−37 | có |
+| SCV booster | LB | 2 | −36…−35 | có |
+| J2 (cổng V, Vi tự chỉnh) | V | 35 | −8…+2 | không |
+| 2 cấp LSC | theo khuyến nghị từng Te (MBM/MBL/LBL…) | 35 | −47…−25 | có |
+
+Luôn lấy đúng **cổng khuyến nghị** của hãng ở từng Te. Dòng J/J2 chỉ hợp tầng cao, nhiệt độ bay
+hơi cao — không đưa điểm booster hay −35…−25 °C. N1610SLC có cổng cố định MB/L và hộp số tăng tốc;
+dữ liệu có 3 tỉ số 50 Hz (cổng `MBL-52`, `MBL-53`, `MBL-54`, tốc độ máy nén ≈ 2610 / 3220 / 3870 v/ph).
 
 
 `data.json` lấy từ mục `brands[id = "mycom"]` trong `MCselect/data.json`. Khi
@@ -114,6 +134,14 @@ HTML/CSS/JavaScript thuần, không framework, không thư viện ngoài, không
 backend; không gửi dữ liệu đi đâu.
 
 ## Lịch sử phiên bản
+
+### 1.1.0 — thêm 10 model MYCOM (22/12/2026)
+
+- Thêm N160VSD, N160VMD (SCV, cổng H/M/L/MB/LB), N170J2S/M/L, N220J2S/M/L (J2, chỉ −8…+2 °C),
+  N1612LSC và N1610SLC (2 cấp, Tc 35, −47…−25 °C). Tổng 20 series, 508 điểm.
+- Bảng dầu: ghép MCN 160S/160M, MCN170J/220J, MCN1610LSC/1612LSC với series mới; cột `sel`
+  nhận mảng khi một mã dầu ứng với nhiều series.
+- Cache `MYCOMselect-v13`.
 
 ### 1.0.0 — phát hành chính thức lần đầu (10/12/2026)
 
