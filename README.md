@@ -8,8 +8,8 @@ Tách từ [MCselect](https://decoolboy-source.github.io/MCselect/) (tra cứu �
 cùng giao diện và tính năng, chỉ giữ dữ liệu MYCOM, bỏ bước chọn hãng.
 
 - Địa chỉ: https://decoolboy-source.github.io/MYCOMselect/
-- Dữ liệu: 20 series, 508 điểm vận hành, môi chất NH3 (R717):
-  - 2 cấp: 1610SLC, 1612LSC, 2016LSC, 2520LSC
+- Dữ liệu: 26 series, 646 điểm vận hành, môi chất NH3 (R717):
+  - 2 cấp: 1610SLC, 1612SSC, 1612MSC, 1612LSC, 2016SSC, 2016MSC, 2016LSC, 2520SSC, 2520MSC, 2520LSC
   - 1 cấp SCV: N160VSD, N160VMD, N160VLD, N200VSD, N200VMD, N200VLD, N250VSD, N250VMD,
     N250VLD, N250VLLD
   - 1 cấp J2 (chỉ tầng cao, −8…+2 °C): N170J2S, N170J2M, N170J2L, N220J2S, N220J2M, N220J2L
@@ -108,19 +108,20 @@ Dữ liệu chọn máy tra bằng phần mềm MYCOMW 29_Ver.4.1 (nút Output t
 | SCV booster | MB | 2 | −47…−37 | có |
 | SCV booster | LB | 2 | −36…−35 | có |
 | J2 (cổng V, Vi tự chỉnh) | V | 35 | −8…+2 | không |
-| 2 cấp LSC | theo khuyến nghị từng Te (MBM/MBL/LBL…) | 35 | −47…−25 | có |
+| 2 cấp SSC/MSC/LSC | theo khuyến nghị từng Te (MBM/MBL/LBM/LBL…) | 35 | −47…−25 | có |
 
 Luôn lấy đúng **cổng khuyến nghị** của hãng ở từng Te. Dòng J/J2 chỉ hợp tầng cao, nhiệt độ bay
 hơi cao — không đưa điểm booster hay −35…−25 °C. N1610SLC có cổng cố định MB/L và hộp số tăng tốc;
 dữ liệu có 3 tỉ số 50 Hz (cổng `MBL-52`, `MBL-53`, `MBL-54`, tốc độ máy nén ≈ 2610 / 3220 / 3870 v/ph).
 
 
-`data.json` lấy từ mục `brands[id = "mycom"]` trong `MCselect/data.json`. Khi
-dữ liệu MYCOM ở MCselect thay đổi, lọc lại:
+Tên series 2 cấp theo chiều dài rotor: chữ đầu là rotor cấp 1, chữ thứ hai là rotor cấp 2
+(vd. N2016MSC = cấp 1 200M, cấp 2 160S). Bảng dầu `oil.js` chưa có mã MCN cho các máy SSC/MSC
+nên app không hiện ô dầu nạp cho các series này [CẦN XÁC NHẬN theo catalogue dầu].
 
-```
-python -c "import json;d=json.load(open('../MCselect/data.json',encoding='utf-8'));d['brands']=[b for b in d['brands'] if b['id']=='mycom'];b=d['brands'][0];d['meta']={'total_records':sum(len(p['records']) for s in b['series'] for p in s['ports']),'total_series':len(b['series'])};json.dump(d,open('data.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))"
-```
+`data.json` được duy trì trực tiếp trong repo này (MCselect đã ngừng và khóa trên GitHub từ
+12/2026, không còn là nguồn dữ liệu). Mỗi điểm mới tra bằng MYCOMW, xuất Excel, rồi ghép vào
+`data.json` theo quy ước trên; sau khi ghép phải cập nhật `meta.total_records`, `meta.total_series`.
 
 ## Giới hạn
 
@@ -134,6 +135,13 @@ HTML/CSS/JavaScript thuần, không framework, không thư viện ngoài, không
 backend; không gửi dữ liệu đi đâu.
 
 ## Lịch sử phiên bản
+
+### 1.2.0 — thêm 6 model 2 cấp SSC/MSC (24/12/2026)
+
+- Thêm N1612SSC, N1612MSC, N2016SSC, N2016MSC, N2520SSC, N2520MSC (Tc 35, −47…−25 °C, có Eco,
+  23 điểm mỗi model). Cổng khuyến nghị: LBM ở dải thấp, LBL từ −43/−42 °C (MSC) hoặc −38/−37 °C
+  (SSC) trở lên. Tổng 26 series, 646 điểm. Cache `MYCOMselect-v14`.
+- Bảng dầu chưa có mã cho các máy này (xem mục Cập nhật dữ liệu).
 
 ### 1.1.0 — thêm 10 model MYCOM (22/12/2026)
 
