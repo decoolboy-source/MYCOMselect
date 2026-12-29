@@ -1,5 +1,5 @@
 /* =====================================================================
-   nasa-ui.css v3 "Pro Suite" — BỘ GIAO DIỆN CHUNG cho mọi công cụ decoolboy-source
+   nasa-ui.css v2 — BỘ GIAO DIỆN CHUNG cho mọi công cụ decoolboy-source
    (các app <HÃNG>select, RefHandbook; sau này IRS, CSHL, ACHL, VESSELcalc,
    Toolkits). Đi kèm icons.js (icon Lucide) và nasa-ui.js (sáng/tối, menu ⋯).
    Chuẩn đầy đủ: CHUAN_UI_UX.md (Drive Web_TaiLieu\00_DongBoCode\).
@@ -8,11 +8,9 @@
    - File này, icons.js, nasa-ui.js và thư mục fonts/ giống hệt nhau ở mọi
      app. Sửa ở một app rồi chép nguyên sang các app còn lại (mỗi app là một
      repo / PWA riêng nên không tham chiếu chéo được khi chạy offline).
-   - v3 (29/12/2026, CHUAN_UI_UX mục 8): bảng màu ở pro-suite.css (nạp TRƯỚC
-     file này); khối biến --ui-* dưới đây chỉ trỏ về --ps-*. Nền navy, MỘT màu
-     nhấn cyan cho nút, tab, liên kết. App KHÔNG đặt lại --ui-accent*.
-     --ui-group giữ để tương thích; trong app không dùng nữa (ô icon app
-     cũng màu nhấn), màu nhóm chỉ còn ở trang công cụ của website.
+   - MỘT màu chủ đạo chung (xanh NASA, giống website) cho nút, tab, liên kết.
+     App KHÔNG đặt lại --ui-accent*. Màu nhóm thiết bị (--ui-group) chỉ dùng
+     cho ô icon của app và nhãn nhóm.
    - Sáng / tối theo hệ điều hành; người dùng đổi tay trong menu ⋯
      (nasa-ui.js đặt <html data-theme="light|dark">). Màu viết bằng
      light-dark() nên app chỉ cần khai báo một lần cho cả hai chế độ.
@@ -36,25 +34,24 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
 :root {
-  /* Trỏ về bảng màu pro-suite.css — không đặt mã màu ở đây */
-  --ui-bg: var(--ps-bg);
-  --ui-surface: var(--ps-surface);
-  --ui-surface-2: var(--ps-surface2);
-  --ui-surface-3: var(--ps-surface3);
-  --ui-border: var(--ps-border);
-  --ui-border-strong: var(--ps-border2);
-  --ui-text: var(--ps-t1);
-  --ui-muted: var(--ps-t3);
-  --ui-faint: light-dark(#7b86ad, #6f7bb0);
+  --ui-bg: light-dark(#f5f6f8, #0f1215);
+  --ui-surface: light-dark(#ffffff, #171b20);
+  --ui-surface-2: light-dark(#f3f4f7, #1e2329);
+  --ui-surface-3: light-dark(#e9ebef, #272d34);
+  --ui-border: light-dark(#e3e6eb, #2a3038);
+  --ui-border-strong: light-dark(#cdd2d9, #3c444e);
+  --ui-text: light-dark(#111827, #e9edf1);
+  --ui-muted: light-dark(#5b6573, #9ba5b0);
+  --ui-faint: light-dark(#8b94a1, #6c7682);
 
-  /* Màu nhấn duy nhất — cyan. App không đặt lại. */
-  --ui-accent: var(--ps-accent);
-  --ui-accent-hover: var(--ps-accent2);
-  --ui-on-accent: light-dark(#ffffff, #04121f);
-  --ui-accent-text: var(--ps-accent);
-  --ui-accent-soft: var(--ps-accent-dim);
+  /* Màu chủ đạo chung — xanh NASA, giống website. App không đặt lại. */
+  --ui-accent: light-dark(#0a6ebd, #5cb8f5);
+  --ui-accent-hover: light-dark(#085a9b, #82c9f8);
+  --ui-on-accent: light-dark(#ffffff, #06131f);
+  --ui-accent-text: light-dark(#085a9b, #7cc4f7);
+  --ui-accent-soft: light-dark(#e3f1fb, #12283a);
 
-  /* Màu nhóm thiết bị — app đặt lại MỘT biến này trong style.css (v3: không còn dùng trong app).
+  /* Màu nhóm thiết bị — app đặt lại MỘT biến này trong style.css.
      Máy nén #d0021b · Giải nhiệt #d98a0b · Bay hơi/đá #0e8fa3 ·
      Tính toán #4f46e5 · Sổ tay #0f766e */
   --ui-group: #0a6ebd;
@@ -62,21 +59,21 @@
 
   /* Trạng thái: Đạt · Cảnh báo · Không đạt · Thông tin.
      (--ui-warn-* giữ tên cũ = Không đạt/lỗi; --ui-caution-* = Cảnh báo.) */
-  --ui-ok-bg: var(--ps-ok-dim);       --ui-ok-border: var(--ps-ok-b);       --ui-ok-text: var(--ps-ok);   --ui-ok-icon: var(--ps-ok);
-  --ui-caution-bg: var(--ps-warn-dim); --ui-caution-border: var(--ps-warn-b); --ui-caution-text: var(--ps-warn); --ui-caution-icon: var(--ps-warn);
-  --ui-warn-bg: var(--ps-bad-dim);    --ui-warn-border: var(--ps-bad-b);    --ui-warn-text: var(--ps-bad);  --ui-warn-icon: var(--ps-bad);
-  --ui-info-bg: var(--ps-accent-dim); --ui-info-border: var(--ps-accent-b); --ui-info-text: var(--ps-accent); --ui-info-icon: var(--ps-accent);
+  --ui-ok-bg: light-dark(#ecf8f1, #102419);   --ui-ok-border: light-dark(#a7dfbf, #1f5c3a);   --ui-ok-text: light-dark(#146c3d, #8fe3b5);   --ui-ok-icon: light-dark(#1f9d58, #3ccf7f);
+  --ui-caution-bg: light-dark(#fff7e6, #2a2110); --ui-caution-border: light-dark(#f3cf8a, #6b5220); --ui-caution-text: light-dark(#8a5200, #ffd38a); --ui-caution-icon: light-dark(#d98a0b, #f5b73a);
+  --ui-warn-bg: light-dark(#fdf0f0, #2a1517); --ui-warn-border: light-dark(#f1b9b9, #6b2a2d); --ui-warn-text: light-dark(#9b2222, #ffb0b2); --ui-warn-icon: light-dark(#d64545, #ff6b70);
+  --ui-info-bg: light-dark(#eef6fb, #0e2230); --ui-info-border: light-dark(#b6d9ea, #1f4c63); --ui-info-text: light-dark(#175d7a, #93d8f0); --ui-info-icon: light-dark(#2b8fb8, #4cc3e8);
 
-  --ui-radius-lg: 20px;
-  --ui-radius: 14px;
-  --ui-radius-sm: 10px;
+  --ui-radius-lg: 16px;
+  --ui-radius: 12px;
+  --ui-radius-sm: 8px;
   --ui-control-h: 44px;
   --ui-topbar-h: 64px;
   --ui-tabs-h: 48px;
   --ui-bottombar-h: 64px;
-  --ui-shadow-a: light-dark(rgba(11, 16, 51, 0.06), transparent);
+  --ui-shadow-a: light-dark(rgba(17, 24, 39, 0.05), transparent);
   --ui-shadow-b: light-dark(rgba(17, 24, 39, 0.06), transparent);
-  --ui-shadow-ring: light-dark(transparent, rgba(34, 211, 238, 0.28));
+  --ui-shadow-ring: light-dark(transparent, #3c444e);
   --ui-shadow-sm: 0 1px 2px var(--ui-shadow-a);
   --ui-shadow: 0 1px 2px var(--ui-shadow-a), 0 4px 12px var(--ui-shadow-a);
   --ui-shadow-hover: 0 2px 4px var(--ui-shadow-b), 0 10px 24px var(--ui-shadow-b), 0 0 0 1px var(--ui-shadow-ring);
@@ -89,7 +86,7 @@
   --ui-fs-xl: 1.0625rem;   /* 17px — tên công cụ trên thanh trên */
   --ui-fs-2xl: 1.375rem;   /* 22px — tiêu đề trang */
 
-  --ui-sans: var(--ps-sans, "BVP"), "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ui-sans: "BVP", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   --ui-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
 }
 
@@ -533,36 +530,3 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .ui-foot { text-align: center; color: var(--ui-faint); font-size: var(--ui-fs-xs); font-family: var(--ui-mono); padding: 0 0 20px; }
 @media (max-width: 767px) { .ui-foot { padding-bottom: calc(var(--ui-bottombar-h) + 20px + env(safe-area-inset-bottom)); } }
-
-/* =====================================================================
-   v3 "Pro Suite" — hình khối theo CHUAN_UI_UX mục 8.3
-   ===================================================================== */
-body { background: var(--ps-bg) linear-gradient(180deg, var(--ps-bg-top) 0, var(--ps-bg) 420px) no-repeat; }
-.ui-topbar { background: color-mix(in srgb, var(--ps-bg-top) 82%, transparent); border-bottom-color: var(--ps-glass-b); box-shadow: none; }
-.ui-panel-accent { background: linear-gradient(var(--ui-surface), var(--ui-surface)) padding-box, linear-gradient(140deg, var(--ps-accent-b), var(--ps-ok-b) 60%, var(--ps-border)) border-box; border-color: transparent; }
-.ui-panel-accent::before { display: none; }
-.ui-app-icon { background: var(--ps-accent-dim); color: var(--ps-accent); border-radius: 50%; }
-.ui-title { font-size: 1.5rem; }
-.ui-btn { border-radius: var(--ps-r-pill); }
-.ui-btn-primary, .ui-btn-primary:hover { background: var(--ps-grad-accent); border-color: transparent; color: var(--ps-on-accent); }
-.ui-btn-primary:hover { filter: brightness(1.08); }
-.ui-panel, .ui-card, .ui-stat { border-radius: var(--ui-radius-lg); }
-.ui-card:hover { box-shadow: var(--ps-glow); transform: translateY(-2px); }
-.ui-chip { border-radius: var(--ps-r-pill); }
-.ui-tab[aria-current="page"] { color: var(--ps-accent); }
-.ui-menu { border-radius: var(--ui-radius); border-color: var(--ps-border2); }
-/* Thanh dưới: viên kính nổi cách mép 8px (màn hẹp 4px), mục chọn là viên tô nhạt */
-@media (max-width: 767px) {
-  .ui-bottombar {
-    left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
-    padding: 4px; border: 1px solid var(--ps-glass-b); border-radius: var(--ps-r-pill);
-    background: var(--ps-glass); box-shadow: var(--ps-shadow);
-    -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
-  }
-  .ui-bottombar-btn { min-height: 54px; border-radius: var(--ps-r-pill); }
-  .ui-bottombar-btn[aria-current="page"] { background: var(--ps-accent-dim); color: var(--ps-accent); }
-  .ui-bottombar-btn[aria-current="page"] .ui-bottombar-pill { background: transparent; }
-  .ui-foot { padding-bottom: calc(var(--ui-bottombar-h) + 36px + env(safe-area-inset-bottom)); }
-}
-@media (max-width: 380px) { .ui-bottombar { left: 4px; right: 4px; padding: 2px; } }
-@media print { body { background: #fff !important; } }
