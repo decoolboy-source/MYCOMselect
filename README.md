@@ -4,7 +4,7 @@
 vận hành, chạy **offline** sau lần mở đầu tiên. Song ngữ Việt/Anh. Có giỏ chọn
 thiết bị và xuất phiếu yêu cầu báo giá (CSV / PDF / Word).
 
-Tách từ [MCselect](https://decoolboy-source.github.io/MCselect/) (tra cứu đa hãng):
+Tách từ MCselect (app tra cứu đa hãng, đã ngừng):
 cùng giao diện và tính năng, chỉ giữ dữ liệu MYCOM, bỏ bước chọn hãng.
 
 - Địa chỉ: https://decoolboy-source.github.io/MYCOMselect/
